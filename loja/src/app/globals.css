@@ -796,7 +796,8 @@ body.tem-barra .flutua-clube{bottom:calc(152px + var(--safe-b))}
 .conta-vantagens svg{width:17px;height:17px;color:var(--ok);flex:none;margin-top:2px}
 .conta-nota{font-size:12.5px;color:var(--suave);text-align:center;line-height:1.5}
 .conta-txt{font-size:14px;line-height:1.55}
-.conta-codigo{font-family:var(--f-nome);font-size:26px!important;letter-spacing:.42em;text-align:center}
+.conta-codigo{font-family:var(--f-nome);font-size:24px!important;letter-spacing:.28em;text-align:center}
+.conta-codigo::placeholder{font-size:15px;letter-spacing:.04em}
 .conta-links{display:flex;justify-content:space-between;gap:10px;font-size:13px}
 .conta-links button{color:var(--vinho);text-decoration:underline;text-underline-offset:3px}
 .conta-links button:disabled{color:var(--suave);text-decoration:none;cursor:default}

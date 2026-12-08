@@ -58,7 +58,7 @@ function Entrar() {
   async function confirmar(e: React.FormEvent) {
     e.preventDefault(); setErro("");
     const c = codigo.replace(/\D/g, "");
-    if (c.length < 6) return setErro("Digite o código de 6 números que chegou no seu e-mail.");
+    if (c.length < 6) return setErro("Digite o código completo que chegou no seu e-mail.");
     setOcupado(true);
     const { error } = await db.auth.verifyOtp({ email, token: c, type: "email" });
     setOcupado(false);
@@ -82,7 +82,7 @@ function Entrar() {
                 <input id="ct-email" type="email" inputMode="email" autoComplete="email" placeholder="seu@email.com" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
               {erro && <p className="erro-msg" role="alert">{erro}</p>}
               <button className="bt bt-cheio bt-largo" disabled={ocupado}>{ocupado ? "Enviando…" : "Receber código"}</button>
-              <p className="conta-nota">Sem senha: enviamos um código de 6 números para o seu e-mail. Primeira vez? A conta é criada na hora.</p>
+              <p className="conta-nota">Sem senha: enviamos um código para o seu e-mail. Primeira vez? A conta é criada na hora.</p>
             </form>
           </>
         ) : (
@@ -91,12 +91,12 @@ function Entrar() {
               <p>Enviamos um e-mail da <b>Beyond Ruby</b> para <b>{email}</b>.</p>
               <ol>
                 <li>Abra o e-mail <b>"Seu código de acesso"</b> (pode levar até 1 minuto; confira também o spam).</li>
-                <li>Digite abaixo o código de 6 números, ou toque no botão <b>"Entrar na minha conta"</b> do e-mail.</li>
+                <li>Digite abaixo o código que está no e-mail, ou toque no botão <b>"Entrar na minha conta"</b> do e-mail.</li>
               </ol>
             </div>
-            <div className="campo"><label htmlFor="ct-codigo">Código de 6 números</label>
-              <input ref={campo} id="ct-codigo" className="conta-codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="000000"
-                value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, "").slice(0, 6))} /></div>
+            <div className="campo"><label htmlFor="ct-codigo">Código do e-mail</label>
+              <input ref={campo} id="ct-codigo" className="conta-codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={10} placeholder="Digite o código"
+                value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, "").slice(0, 10))} /></div>
             {erro && <p className="erro-msg" role="alert">{erro}</p>}
             <button className="bt bt-cheio bt-largo" disabled={ocupado}>{ocupado ? "Entrando…" : "Entrar"}</button>
             <div className="conta-links">
