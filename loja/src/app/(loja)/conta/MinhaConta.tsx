@@ -81,22 +81,20 @@ function Entrar() {
               <div className="campo"><label htmlFor="ct-email">E-mail usado na compra</label>
                 <input id="ct-email" type="email" inputMode="email" autoComplete="email" placeholder="seu@email.com" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
               {erro && <p className="erro-msg" role="alert">{erro}</p>}
-              <button className="bt bt-cheio bt-largo" disabled={ocupado}>{ocupado ? "Enviando…" : "Receber acesso por e-mail"}</button>
-              <p className="conta-nota">Sem senha: enviamos um e-mail de acesso. É só tocar no botão do e-mail para entrar. Primeira vez? A conta é criada na hora.</p>
+              <button className="bt bt-cheio bt-largo" disabled={ocupado}>{ocupado ? "Enviando…" : "Receber código"}</button>
+              <p className="conta-nota">Sem senha: enviamos um código de 6 números para o seu e-mail. Primeira vez? A conta é criada na hora.</p>
             </form>
           </>
         ) : (
           <form onSubmit={confirmar} className="campos" noValidate>
             <div className="conta-passos">
-              <p>Enviamos um e-mail de acesso para <b>{email}</b>.</p>
+              <p>Enviamos um e-mail da <b>Beyond Ruby</b> para <b>{email}</b>.</p>
               <ol>
-                <li>Abra o e-mail <b>"Your sign-in link"</b> ou <b>"Confirm your signup"</b> (pode levar até 1 minuto; confira também o spam).</li>
-                <li>Toque no link <b>"Log In"</b> ou <b>"Confirm your mail"</b>.</li>
-                <li>Pronto: o site abre já com a sua conta.</li>
+                <li>Abra o e-mail <b>"Seu código de acesso"</b> (pode levar até 1 minuto; confira também o spam).</li>
+                <li>Digite abaixo o código de 6 números, ou toque no botão <b>"Entrar na minha conta"</b> do e-mail.</li>
               </ol>
-              <p className="conta-dica">Dica: abra o e-mail no mesmo aparelho em que você vai usar o site.</p>
             </div>
-            <div className="campo"><label htmlFor="ct-codigo">Recebeu um código de 6 números? Digite aqui</label>
+            <div className="campo"><label htmlFor="ct-codigo">Código de 6 números</label>
               <input ref={campo} id="ct-codigo" className="conta-codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="000000"
                 value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, "").slice(0, 6))} /></div>
             {erro && <p className="erro-msg" role="alert">{erro}</p>}
