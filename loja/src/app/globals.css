@@ -865,3 +865,6 @@ body.tem-barra .flutua-clube{bottom:calc(152px + var(--safe-b))}
 .menu-conta-ic .i{width:20px;height:20px}
 .menu-conta b{display:block;font-size:14px}
 .menu-conta small{display:block;font-size:11.5px;color:var(--suave);font-weight:400;letter-spacing:0;text-transform:none}
+.conta-passos{background:var(--creme);border:1px solid var(--linha);padding:14px 15px;font-size:14px;line-height:1.5;display:grid;gap:8px}
+.conta-passos ol{padding-left:20px;display:grid;gap:5px}
+.conta-dica{font-size:12.5px;color:var(--suave)}
