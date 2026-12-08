@@ -785,3 +785,83 @@ body.tem-barra .flutua-clube{bottom:calc(152px + var(--safe-b))}
 .retirada-info .prazo{background:#fff7f0;border-left:3px solid #e07b2a;padding:7px 10px;margin-top:4px}
 .retirada-info .prazo b{color:#a3521b}
 .retirada-info .obs{font-size:12.5px;color:var(--suave)}
+
+/* ============ Minha conta ============ */
+.conta-selo{display:block;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--vinho-3)}
+.conta-entrar{padding-top:40px;padding-bottom:80px;display:grid;justify-items:center}
+.conta-cartao{width:100%;max-width:440px;border:1px solid var(--linha);padding:28px 22px;background:#fff;display:grid;gap:14px}
+.conta-cartao h1{font-family:var(--f-titulo);font-weight:400;font-size:clamp(26px,6.6vw,32px);line-height:1.15;color:var(--vinho)}
+.conta-vantagens{list-style:none;display:grid;gap:7px;font-size:14px}
+.conta-vantagens li{display:flex;gap:9px;align-items:flex-start}
+.conta-vantagens svg{width:17px;height:17px;color:var(--ok);flex:none;margin-top:2px}
+.conta-nota{font-size:12.5px;color:var(--suave);text-align:center;line-height:1.5}
+.conta-txt{font-size:14px;line-height:1.55}
+.conta-codigo{font-family:var(--f-nome);font-size:26px!important;letter-spacing:.42em;text-align:center}
+.conta-links{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.conta-links button{color:var(--vinho);text-decoration:underline;text-underline-offset:3px}
+.conta-links button:disabled{color:var(--suave);text-decoration:none;cursor:default}
+.conta{max-width:820px;padding-top:28px;padding-bottom:72px}
+.conta-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.conta-cab h1{font-family:var(--f-titulo);font-weight:400;font-size:32px;color:var(--vinho);line-height:1.1;margin-top:4px}
+.conta-cab p{font-size:13.5px;color:var(--suave);word-break:break-all}
+.conta-sair{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);border:1px solid var(--linha-2);padding:9px 14px;flex:none}
+.conta-sair:hover{color:var(--vinho);border-color:var(--vinho)}
+.conta-atalhos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.conta-atalho{display:flex;align-items:center;gap:10px;border:1px solid var(--linha);background:var(--creme);padding:13px 14px;font-size:13px;color:var(--tinta);text-align:left}
+.conta-atalho .i{width:22px;height:22px;color:var(--vinho-3);flex:none}
+.conta-atalho b{font-family:var(--f-nome);font-size:17px;color:var(--vinho);margin-right:2px}
+.conta-atalho.on{border-color:var(--vinho)}
+.conta-abas{display:flex;gap:24px;border-bottom:1px solid var(--linha);margin-bottom:16px}
+.conta-abas button{padding:10px 0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);border-bottom:2px solid transparent;margin-bottom:-1px}
+.conta-abas button[aria-selected=true]{color:var(--vinho);border-color:var(--vinho)}
+.conta-lista{display:grid;gap:14px}
+.conta-pedido{border:1px solid var(--linha);background:#fff;padding:16px;display:grid;gap:14px}
+.conta-pedido.st-cancelado{opacity:.7}
+.conta-pedido-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.conta-pedido-topo b{font-family:var(--f-nome);font-weight:500;font-size:17px;display:block}
+.conta-pedido-topo small{font-size:12.5px;color:var(--suave)}
+.conta-st{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;white-space:nowrap;background:var(--areia);color:var(--vinho)}
+.conta-st.st-entregue{background:#e9f6ee;color:var(--ok)}
+.conta-st.st-enviado{background:#e9f0fc;color:#2457b3}
+.conta-st.st-aguardando_pagamento{background:#fdf1e4;color:var(--alerta)}
+.conta-st.st-cancelado{background:#f2eeee;color:var(--suave)}
+.conta-tempo{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.conta-tempo li{display:grid;justify-items:center;text-align:center;gap:6px;font-size:11.5px;line-height:1.3;color:var(--suave);position:relative}
+.conta-tempo li::before{content:"";position:absolute;top:6px;left:-50%;right:50%;height:2px;background:var(--linha-2)}
+.conta-tempo li:first-child::before{display:none}
+.conta-tempo li.ok::before{background:var(--vinho)}
+.conta-tempo i{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--linha-2);position:relative;z-index:1}
+.conta-tempo li.ok i{background:var(--vinho);border-color:var(--vinho)}
+.conta-tempo li.ok{color:var(--tinta);font-weight:600}
+.conta-tempo small{display:block;font-weight:400;color:var(--suave);font-size:11px}
+.conta-rastreio{font-size:13px;background:var(--areia);padding:10px 12px;color:var(--vinho)}
+.conta-itens{display:grid;gap:12px;border-top:1px solid var(--linha);padding-top:12px}
+.conta-item{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.conta-item img,.conta-item .sem,.conta-gar-linha img,.conta-gar-linha .sem{width:64px;height:80px;object-fit:cover;background:#f3f0ee;display:block}
+.conta-item .info,.conta-gar-linha .info{display:grid;gap:3px;min-width:0}
+.conta-item b,.conta-gar-linha b{font-family:var(--f-nome);font-weight:500;font-size:15px;line-height:1.3}
+.conta-item small,.conta-gar-linha small{font-size:12px;color:var(--suave)}
+.conta-avaliar{font-size:12.5px;font-weight:600;color:var(--vinho);text-decoration:underline;text-underline-offset:3px;justify-self:start;margin-top:4px}
+.conta-gar-linha{display:grid;grid-template-columns:64px 1fr;gap:12px;border:1px solid var(--linha);background:#fff;padding:12px}
+/* garantia */
+.gar{margin-top:6px;background:var(--creme);border:1px solid var(--linha);padding:9px 11px;display:grid;gap:6px}
+.gar-linha{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gar-tit{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vinho)}
+.gar-dias{font-size:12px;color:var(--suave)}
+.gar-dias b{font-family:var(--f-nome);font-weight:500;font-size:17px;color:var(--ok)}
+.gar-barra{height:6px;background:#ece4dd;border-radius:9px;overflow:hidden}
+.gar-barra i{display:block;height:100%;background:linear-gradient(90deg,#2f9a63,#1f7a4d);border-radius:9px}
+.gar-perto .gar-dias b{color:var(--alerta)}
+.gar-perto .gar-barra i{background:linear-gradient(90deg,#e8a04f,#c46a1a)}
+.gar-txt{font-size:12px;color:var(--suave)}
+.gar-acionar{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--vinho)}
+.gar-acionar svg{width:15px;height:15px;color:#1f9d55}
+.gar-espera,.gar-fim{gap:2px}
+.gar-fim .gar-tit{color:var(--suave)}
+@media (max-width:420px){.conta-tempo li{font-size:10.5px}.conta-atalho{padding:11px;gap:8px;font-size:12px}}
+/* menu do celular: entrar / minha conta */
+.menu-conta{display:grid!important;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--creme);margin-bottom:6px}
+.menu-conta-ic{width:36px;height:36px;border-radius:50%;background:var(--vinho);color:var(--pele);display:grid;place-items:center}
+.menu-conta-ic .i{width:20px;height:20px}
+.menu-conta b{display:block;font-size:14px}
+.menu-conta small{display:block;font-size:11.5px;color:var(--suave);font-weight:400;letter-spacing:0;text-transform:none}

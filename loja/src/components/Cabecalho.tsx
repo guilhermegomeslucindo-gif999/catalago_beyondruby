@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { foneBonito, linkWhats, MENSAGEM_PADRAO } from "@/lib/formato";
+import { LinkConta, useConta } from "./Conta";
 import { LinkFavoritas } from "./Favoritos";
 import { useSacola } from "./Sacola";
 import { Coroa, IcBusca, IcFechar, IcInsta, IcMenu, IcSacola, IcSeta, IcZap } from "./Icones";
@@ -64,6 +65,7 @@ export function Cabecalho({ categorias, whatsapp, instagram }: { categorias: Cat
           </Link>
           <div className="topo-dir">
             <a className="bt-ic so-desk" href={linkWhats(whatsapp, MENSAGEM_PADRAO)} target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><IcZap style={{ color: "#1f9d55" }} /></a>
+            <LinkConta classe="bt-ic so-desk" />
             <LinkFavoritas />
             <button className="bt-ic" onClick={abrir} aria-label={`Abrir sacola${quantidade ? `, ${quantidade} itens` : ""}`}>
               <IcSacola />
@@ -85,6 +87,7 @@ export function Cabecalho({ categorias, whatsapp, instagram }: { categorias: Cat
           <button className="bt-ic" onClick={() => setMenu(false)} aria-label="Fechar menu"><IcFechar /></button>
         </div>
         <nav className="gaveta-corpo menu-lista">
+          <ItemConta />
           <Link href="/loja">Todas as peças <IcSeta /></Link>
           {categorias.map((c) => <Link key={c.slug} href={`/categoria/${c.slug}`}>{c.nome} <IcSeta /></Link>)}
           <Link href="/favoritas">Minhas favoritas <IcSeta /></Link>
@@ -108,5 +111,17 @@ export function Cabecalho({ categorias, whatsapp, instagram }: { categorias: Cat
         </form>
       </div>
     </>
+  );
+}
+
+// primeira linha do menu no celular: "Entrar" ou "Minha conta"
+function ItemConta() {
+  const { sessao } = useConta();
+  return (
+    <Link href="/conta" className="menu-conta">
+      <span className="menu-conta-ic"><svg viewBox="0 0 24 24" className="i" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="12" cy="8.5" r="3.8" /><path d="M4.5 20.2c1.1-3.9 4-5.9 7.5-5.9s6.4 2 7.5 5.9" /></svg></span>
+      <span><b>{sessao ? "Minha conta" : "Entrar"}</b><small>{sessao ? "Pedidos, garantias e favoritas" : "Acompanhe pedidos e garantias"}</small></span>
+      <IcSeta />
+    </Link>
   );
 }

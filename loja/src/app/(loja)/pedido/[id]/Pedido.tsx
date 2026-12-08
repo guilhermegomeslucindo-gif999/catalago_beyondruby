@@ -123,6 +123,7 @@ export function Pedido({ id, whatsapp, frete }: { id: string; whatsapp: string; 
         {!pago && d.pagar_url && <a className="bt bt-cheio bt-largo" href={d.pagar_url}>Ir para o pagamento</a>}
         {pago && d.comprovante && <a className="bt bt-vazado bt-largo" href={d.comprovante} target="_blank" rel="noopener">Ver comprovante</a>}
         <a className="bt bt-vazado bt-largo" href={linkWhats(whatsapp, msg)} target="_blank" rel="noopener"><span className="zap-ic"><IcZap /></span> Falar com a Beyond Ruby</a>
+        {pago && <Link href="/conta" className="bt bt-vazado bt-largo">Acompanhar pedido e garantia</Link>}
         <Link href="/loja" className="bt bt-vazado bt-largo" style={{ borderColor: "transparent" }}>Continuar comprando</Link>
       </div>
       {pago && (

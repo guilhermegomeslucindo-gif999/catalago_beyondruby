@@ -1,6 +1,7 @@
 import { Cabecalho, FaixaAvisos } from "@/components/Cabecalho";
 import { FlutuaClube, JanelaClube } from "@/components/Clube";
 import { Aviso } from "@/components/Favoritos";
+import { ContaProvider } from "@/components/Conta";
 import { FlutuaZap } from "@/components/FlutuaZap";
 import { Rodape } from "@/components/Rodape";
 import { SacolaProvider } from "@/components/Sacola";
@@ -16,6 +17,7 @@ export default async function LojaLayout({ children }: { children: React.ReactNo
     imagem: p.produto_imagens[0]?.url ?? null, estoque: p.estoque, ordem: p.ordem,
   }));
   return (
+    <ContaProvider>
     <SacolaProvider freteGratisMinimo={frete.frete_gratis_minimo} clube={clube} sugestoes={sugestoes}>
       <FaixaAvisos avisos={loja.avisos || []} />
       <Cabecalho categorias={categorias.map((c) => ({ slug: c.slug, nome: c.nome }))} whatsapp={loja.whatsapp} instagram={loja.instagram} />
@@ -26,5 +28,6 @@ export default async function LojaLayout({ children }: { children: React.ReactNo
       <Aviso />
       <JanelaClube cfg={clube} imagem={home.destaques?.[0]?.imagem || home.hero} />
     </SacolaProvider>
+    </ContaProvider>
   );
 }

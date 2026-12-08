@@ -61,7 +61,22 @@ export function SacolaProvider({ children, freteGratisMinimo, clube, sugestoes =
   useEffect(() => {
     if (!pronta) return;
     try { localStorage.setItem(CHAVE, JSON.stringify(itens)); } catch {}
+    window.dispatchEvent(new Event("br-sacola-mudou"));
   }, [itens, pronta]);
+  // sacola salva na conta (outro aparelho): junta com a deste aparelho
+  useEffect(() => {
+    const f = (e: Event) => {
+      const remotos = ((e as CustomEvent<ItemSacola[]>).detail || []).filter((i) => i && typeof i.id === "string" && Number(i.qtd) > 0);
+      if (!remotos.length) return;
+      setItens((atual) => {
+        const ids = new Set(atual.map((i) => i.id));
+        const novos = remotos.filter((i) => !ids.has(i.id)).map((i) => ({ ...i, qtd: Math.min(MAX, Number(i.qtd)) }));
+        return novos.length ? [...atual, ...novos] : atual;
+      });
+    };
+    window.addEventListener("br-sacola-remota", f);
+    return () => window.removeEventListener("br-sacola-remota", f);
+  }, []);
   useEffect(() => {
     document.body.style.overflow = aberta ? "hidden" : "";
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setAberta(false);

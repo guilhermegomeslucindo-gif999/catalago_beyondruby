@@ -8,6 +8,7 @@ const K_FAV = "br-favoritas";
 const K_VISTAS = "br-vistas";
 const K_VISITANTE = "br-visitante";
 export const EVENTO_FAV = "br-favoritas-mudou";
+export const EVENTO_VISTAS = "br-vistas-mudou";
 const MAX_VISTAS = 12;
 
 const ler = (k: string): string[] => {
@@ -45,4 +46,14 @@ export function alternarFavorita(id: string): boolean {
 export const lerVistas = () => ler(K_VISTAS);
 export function registrarVista(id: string) {
   gravar(K_VISTAS, [id, ...ler(K_VISTAS).filter((x) => x !== id)].slice(0, MAX_VISTAS));
+  window.dispatchEvent(new Event(EVENTO_VISTAS));
+}
+
+// usados ao entrar na conta: junta o que está no aparelho com o que está salvo na conta
+export function substituirFavoritas(lista: string[]) {
+  gravar(K_FAV, [...new Set(lista)]);
+  window.dispatchEvent(new Event(EVENTO_FAV));
+}
+export function substituirVistas(lista: string[]) {
+  gravar(K_VISTAS, [...new Set(lista)].slice(0, MAX_VISTAS));
 }

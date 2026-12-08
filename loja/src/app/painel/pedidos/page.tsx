@@ -5,12 +5,13 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { FUNCOES, SUPABASE_KEY } from "@/lib/config";
 import { foneBonito, linkWhats, moeda } from "@/lib/formato";
 import { usePainel } from "../Acesso";
-import { dataCurta, NOME_ENTREGA, NOME_STATUS_CURTO, NOME_STATUS_PEDIDO } from "../comum";
+import { dataCurta, diasAte, garantiaFim, garantiaInicio, NOME_ENTREGA, NOME_STATUS_CURTO, NOME_STATUS_PEDIDO, prazoGarantia } from "../comum";
 import { IBusca, IEstrela, IFechar, IPedidos, IPresente, IZap } from "../icones";
 
-type Item = { nome: string; preco: number; quantidade: number };
+type Item = { nome: string; preco: number; quantidade: number; garantia_meses: number | null };
 type PedidoAdm = {
   id: string; numero: number; token: string; status: string; criado_em: string; pago_em: string | null; atualizado_em: string;
+  enviado_em: string | null; entregue_em: string | null;
   cliente_nome: string; cliente_email: string; cliente_whatsapp: string;
   entrega_tipo: string; entrega_regiao: string | null; endereco: Record<string, string> | null;
   subtotal: number; frete: number; total: number; observacao: string | null; rastreio: string | null;
@@ -35,7 +36,7 @@ function Pedidos() {
   const [aberto, setAberto] = useState<string | null>(q0.get("p"));
 
   const carregar = useCallback(async () => {
-    const { data } = await db.from("pedidos").select("*,pedido_itens(nome,preco,quantidade)").order("criado_em", { ascending: false }).limit(500);
+    const { data } = await db.from("pedidos").select("*,pedido_itens(nome,preco,quantidade,garantia_meses)").order("criado_em", { ascending: false }).limit(500);
     setTodos((data as PedidoAdm[]) || []);
     atualizarContadores();
   }, [db, atualizarContadores]);
@@ -218,7 +219,12 @@ function Detalhe({ p, onFechar, onMudou }: { p: PedidoAdm; onFechar: () => void;
           <div className="pn-cartao-cab"><h2>Peças</h2></div>
           <div className="pn-cartao-corpo">
             <div className="pn-linhas">
-              {p.pedido_itens.map((i, k) => <div key={k}><span>{i.quantidade}× {i.nome}</span><span className="num">{moeda(i.preco * i.quantidade)}</span></div>)}
+              {p.pedido_itens.map((i, k) => (
+                <div key={k} className="pn-item-gar">
+                  <span>{i.quantidade}× {i.nome}<GarantiaItem p={p} meses={i.garantia_meses} /></span>
+                  <span className="num">{moeda(i.preco * i.quantidade)}</span>
+                </div>
+              ))}
               <div><span className="rot">Subtotal</span><span>{moeda(p.subtotal)}</span></div>
               {Number(p.desconto) > 0 && <div><span className="rot">Cupom do Clube ({p.cupom})</span><span style={{ color: "var(--pn-ok)" }}>− {moeda(p.desconto)}</span></div>}
               {Number(p.credito_usado) > 0 && <div><span className="rot">Crédito do Clube</span><span style={{ color: "var(--pn-ok)" }}>− {moeda(p.credito_usado)}</span></div>}
@@ -260,4 +266,14 @@ function Detalhe({ p, onFechar, onMudou }: { p: PedidoAdm; onFechar: () => void;
       </div>
     </>
   );
+}
+
+// garantia de uma peça do pedido (só para peças com garantia escrita no cadastro)
+function GarantiaItem({ p, meses }: { p: PedidoAdm; meses: number | null }) {
+  if (!meses || p.status === "cancelado" || p.status === "aguardando_pagamento") return null;
+  const ini = garantiaInicio(p);
+  if (!ini) return <small className="pn-gar espera">Garantia de {prazoGarantia(meses)} · começa na entrega</small>;
+  const fim = garantiaFim(ini, meses), dias = diasAte(fim);
+  if (dias <= 0) return <small className="pn-gar fim">Garantia de {prazoGarantia(meses)} · encerrada em {fim.toLocaleDateString("pt-BR")}</small>;
+  return <small className={`pn-gar ${dias <= 30 ? "perto" : "ativa"}`}>Garantia até {fim.toLocaleDateString("pt-BR")} · faltam {dias} {dias === 1 ? "dia" : "dias"}</small>;
 }
